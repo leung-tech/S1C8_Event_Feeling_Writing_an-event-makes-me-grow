@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>借事說理寫作：那一次_______使我成長</title>
+    <style>
+        /* ================= 基礎視覺設定 ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+        
+        body {
+            font-family: 'Nunito', "Microsoft JhengHei", "PingFang SC", "Heiti TC", sans-serif;
+            background-color: #F0FDF4; /* 充滿生機的嫩芽綠背景，象徵成長 */
+            color: #14532D;
+            line-height: 1.8;
+            font-size: 18px;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+        h1 { 
+            text-align: center; 
+            color: #166534; 
+            font-size: 2.2em; 
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+        .title-badge {
+            background: #DCFCE7;
+            color: #15803D;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 2px dashed #4ADE80;
+        }
+        .title-badge h2 { margin: 0; font-size: 1.5em; line-height: 1.5; }
+        
+        /* 統一的步驟卡片風格 */
+        .step-box { margin-bottom: 40px; padding: 30px; border-radius: 20px; position: relative; }
+        .step-box h2 {
+            margin-top: 0; font-size: 1.6em; display: flex; align-items: center; gap: 12px;
+            border-bottom: 3px solid rgba(0,0,0,0.1); padding-bottom: 15px; margin-bottom: 20px;
+        }
+        
+        /* ================= 步驟一：配對遊戲 ================= */
+        .step-game { background-color: #F8FAFC; border: 3px solid #94A3B8; }
+        .step-game h2 { color: #475569; border-bottom-color: #94A3B8; }
+        
+        .game-container { display: flex; flex-direction: column; gap: 20px; background: rgba(255,255,255,0.6); padding: 25px; border-radius: 16px; }
+        .words-pool { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+        
+        .word-btn { 
+            background: #FFFFFF; border: 3px solid #64748B; color: #475569;
+            padding: 12px 25px; border-radius: 30px; 
+            font-size: 1.1em; font-weight: bold; cursor: pointer; 
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 0 5px 0 #64748B; transform: translateY(-2px);
+        }
+        .word-btn:hover { transform: translateY(-4px); box-shadow: 0 7px 0 #64748B; }
+        .word-btn:active, .word-btn.selected { 
+            transform: translateY(3px); box-shadow: 0 0px 0 #475569; 
+            background: #475569; color: white; border-color: #475569; 
+        }
+        .word-btn.used { background: #EEEEEE; border-color: #E0E0E0; color: #9E9E9E; box-shadow: none; transform: translateY(3px); pointer-events: none; }
+        
+        .match-row { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 1.15em; font-weight: bold; color: #334155; }
+        .match-target { 
+            width: 280px; height: 50px; border: 3px dashed #BDBDBD; border-radius: 12px; 
+            display: flex; align-items: center; justify-content: center; cursor: pointer; background: #FAFAFA;
+            font-weight: bold; color: #9E9E9E; transition: 0.3s;
+        }
+        .match-target:hover { background: #F5F5F5; border-color: #9E9E9E; }
+        .match-target.filled { border: 3px solid #0EA5E9; background: #F0F9FF; color: #0284C7; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
+
+        .game-feedback { font-weight: bold; margin-left: 10px; display: inline-block; opacity: 0; transition: opacity 0.3s; }
+        .game-fb-correct { color: #0EA5E9; opacity: 1; animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .game-fb-wrong { color: #EF4444; opacity: 1; animation: shake 0.4s; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        /* ================= 步驟二：填充題 ================= */
+        .step-cloze { background-color: #FFFBEB; border: 3px solid #FDE047; }
+        .step-cloze h2 { color: #D97706; border-bottom-color: #FDE047; }
+        
+        .cloze-box { background: rgba(255,255,255,0.7); padding: 30px; border-radius: 16px; font-size: 1.25em; line-height: 2.2; color: #78350F; }
+        .cloze-box select { 
+            font-size: 0.95em; padding: 5px 15px; border-radius: 20px; border: 2px solid #F59E0B; 
+            background: #FFFFFF; color: #D97706; font-family: inherit; font-weight: bold; 
+            cursor: pointer; appearance: none; text-align: center;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23D97706%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat; background-position: right 10px top 50%; background-size: 12px auto;
+            padding-right: 35px; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.2); transition: all 0.3s;
+        }
+        .cloze-box select:focus { outline: none; border-color: #B45309; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3); }
+        .cloze-correct { background-color: #FEF3C7 !important; border-color: #F59E0B !important; color: #D97706 !important; }
+        .cloze-wrong { background-color: #FEE2E2 !important; border-color: #EF4444 !important; color: #B91C1C !important; }
+        .cloze-feedback-icon { margin: 0 8px; font-weight: bold; font-size: 1.1em; display: inline-block; }
+
+        /* ================= 步驟三：故事排序 ================= */
+        .step-sort { background-color: #FDF4FF; border: 3px solid #D8B4FE; }
+        .step-sort h2 { color: #7E22CE; border-bottom-color: #D8B4FE; }
+        
+        .sort-container { display: flex; flex-direction: column; gap: 15px; }
+        .sort-item {
+            background: #FFFFFF; border: 2px solid #C084FC; padding: 15px; border-radius: 12px;
+            cursor: pointer; display: flex; align-items: center; gap: 15px; font-size: 1.1em;
+            transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.05); color: #4C1D95; font-weight: bold;
+        }
+        .sort-item:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); background-color: #FAF5FF; }
+        .sort-item.selected { border-color: #7E22CE; background-color: #F3E8FF; border-width: 3px; }
+        
+        .sort-slots { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .sort-slot {
+            background: #FAFAFA; border: 3px dashed #BDBDBD; padding: 15px; border-radius: 12px;
+            min-height: 30px; display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+            color: #9E9E9E; font-weight: bold; transition: all 0.3s; cursor: pointer;
+        }
+        .sort-slot.filled { border: 3px solid #A855F7; background: #FAF5FF; color: #6B21A8; }
+        .sort-label { width: 80px; text-align: center; background: #E9D5FF; color: #6B21A8; padding: 5px 10px; border-radius: 8px; font-weight: bold; }
+
+        /* ================= 步驟四：寫作鷹架 ================= */
+        .step-outline { background-color: #F0FDF4; border: 3px solid #86EFAC; }
+        .step-outline h2 { color: #15803D; border-bottom-color: #86EFAC; }
+        
+        .hamburger-part { background: #FFFFFF; padding: 25px; margin-bottom: 20px; border-radius: 16px; border-left: 10px solid; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .part-intro { border-left-color: #38BDF8; } /* 起：藍色 */
+        .part-dev { border-left-color: #FBBF24; }  /* 承：黃色 */
+        .part-climax { border-left-color: #F472B6; } /* 轉：粉紅 */
+        .part-outro { border-left-color: #4ADE80; }  /* 合：綠色 */
+        
+        .hamburger-part h3 { margin-top: 0; color: #4A4A4A; font-size: 1.3em; margin-bottom: 15px; }
+        .scaffold-sentence { font-size: 1.25em; line-height: 2.2; color: #4B5563; }
+        
+        .scaffold-sentence input[type="text"], .scaffold-sentence select {
+            font-size: 0.95em; padding: 6px 12px; border: none; border-bottom: 3px solid #4ADE80; 
+            border-radius: 6px 6px 0 0; background-color: #F0FDF4; color: #166534;
+            font-family: inherit; font-weight: bold; transition: 0.3s; margin: 5px 5px; text-align: left;
+        }
+        .scaffold-sentence input[type="text"]:focus, .scaffold-sentence select:focus { outline: none; border-bottom-color: #15803D; background-color: #DCFCE7; }
+        .scaffold-sentence input::placeholder { color: #86EFAC; font-weight: normal; font-size: 0.9em; }
+        .wide-input { width: 90%; margin-top: 10px !important; }
+        .full-select { width: 90%; margin-top: 5px; margin-bottom: 10px;}
+
+        /* ================= 步驟五：語音區 ================= */
+        .step-voice { background-color: #FFF1F2; border: 3px solid #FDA4AF; margin-bottom: 0; }
+        .step-voice h2 { color: #E11D48; border-bottom-color: #FDA4AF; }
+        
+        .script-box {
+            background: #FFFFFF; border: 3px solid #F43F5E; padding: 25px; border-radius: 16px;
+            margin-bottom: 25px; font-size: 1.4em; line-height: 1.9; display: none; color: #881337;
+            box-shadow: 0 6px 15px rgba(244, 63, 94, 0.15);
+        }
+        .script-box strong { color: #E11D48; display: block; margin-bottom: 10px; font-size: 1.1em;}
+
+        .student-info-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; 
+            margin-bottom: 25px; margin-top: 20px; background: #FFFFFF; padding: 20px;
+            border-radius: 16px; border: 2px dashed #FDA4AF;
+        }
+        .student-info-grid label { font-size: 1.1em; color: #E11D48; margin-bottom: 8px; display: block; }
+        .student-info-grid input { 
+            width: 100%; padding: 12px 15px; border: 2px solid #E2E8F0; border-radius: 10px; 
+            font-size: 1.1em; box-sizing: border-box; background-color: #F8FAFC; transition: 0.3s;
+        }
+        .student-info-grid input:focus { border-color: #FB7185; background-color: #fff; outline: none; box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.1); }
+
+        .final-essay-label { font-size: 1.3em; font-weight: bold; color: #E11D48; margin-bottom: 10px; display: block; }
+        textarea {
+            width: 100%; padding: 20px; font-size: 1.3em; border: 3px solid #FDA4AF; border-radius: 16px;
+            box-sizing: border-box; font-family: inherit; resize: vertical; background: #fff; line-height: 1.8; transition: 0.3s;
+        }
+        textarea:focus { outline: none; border-color: #FB7185; box-shadow: 0 0 0 5px rgba(251, 113, 133, 0.1); }
+
+        /* 大按鈕設計 */
+        .btn { color: white; border: none; padding: 18px 25px; font-size: 1.3em; border-radius: 16px; cursor: pointer; font-weight: bold; transition: all 0.2s; display: block; width: 100%; text-align: center; }
+        .btn-generate { background-color: #10B981; box-shadow: 0 6px 0 #059669; margin-bottom: 20px; }
+        .btn-generate:hover { transform: translateY(2px); box-shadow: 0 4px 0 #059669; background-color: #34D399; }
+        .btn-generate:active { transform: translateY(6px); box-shadow: 0 0px 0 #059669; }
+        .btn-submit { background-color: #F43F5E; box-shadow: 0 6px 0 #E11D48; margin-top: 25px; font-size: 1.5em;}
+        .btn-submit:hover { transform: translateY(2px); box-shadow: 0 4px 0 #E11D48; background-color: #FB7185; }
+        .btn-submit:active { transform: translateY(6px); box-shadow: 0 0px 0 #E11D48; }
+        .btn-submit:disabled { background-color: #9CA3AF; box-shadow: none; transform: translateY(6px); cursor: not-allowed; }
+
+        /* 提交成功彈出視窗 (Modal) */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: #FFFFFF; padding: 40px; border-radius: 24px; text-align: center; max-width: 450px; width: 90%; 
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 15px 30px rgba(0,0,0,0.2); border: 5px solid #F43F5E;
+        }
+        .modal-content h2 { color: #F43F5E; font-size: 2.5em; margin: 0 0 15px 0; }
+        .modal-content p { font-size: 1.3em; color: #4B5563; margin-bottom: 25px; }
+        
+        @keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @media (max-width: 600px) {
+            body { padding: 15px 10px; }
+            .container { padding: 20px; border-radius: 16px; }
+            .scaffold-sentence input[type="text"], .scaffold-sentence select { width: 95%; margin: 10px 0; display: block; text-align: left; }
+            .wide-input, .full-select { width: 95% !important; }
+            .match-row { flex-direction: column; align-items: flex-start; gap: 5px; background: #fff; padding: 15px; border-radius: 12px; }
+            .match-target { width: 100%; }
+            .sort-slot { flex-direction: column; align-items: flex-start;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 中一級：借事說理寫作</h1>
+    <div class="title-badge">
+        <h2>💡 題目：那一次 <span style="color:#F59E0B; border-bottom: 3px solid #F59E0B; padding: 0 10px;">________</span> 使我成長<br>（從敘事到說理 ＋ 高階成長）</h2>
+    </div>
+
+    <!-- 步驟一：契機與感悟配對遊戲 -->
+    <div class="step-box step-game">
+        <h2>🎮 暖身一：成長契機與感悟配對</h2>
+        <p style="font-size: 1.15em;">成長往往來自一件小事引發的「深刻體會」。<br>請點擊上方灰藍色的「道理積木」，配對下方最適合的「成長契機」。</p>
+        
+        <div class="game-container">
+            <div class="words-pool" id="wordsPool">
+                <button class="word-btn" onclick="selectWord(this, '及早準備')">⏳ 凡事要及早準備，不能臨渴掘井</button>
+                <button class="word-btn" onclick="selectWord(this, '誠實可貴')">🤥 明白誠實的可貴，不應辜負信任</button>
+                <button class="word-btn" onclick="selectWord(this, '團隊精神')">🤝 體會到團隊精神和包容的重要</button>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <div class="match-row">
+                    <span>💡 考試前一晚才通宵溫習，結果在考場上腦海一片空白... 👉</span>
+                    <div class="match-target" onclick="placeWord(this, '及早準備', 'fb-game1')" data-answer="及早準備">點擊放入道理</div>
+                    <span id="fb-game1" class="game-feedback"></span>
+                </div>
+                <div class="match-row">
+                    <span>💡 接力賽中我不小心掉棒，隊友沒有責怪反而跑過來安慰我... 👉</span>
+                    <div class="match-target" onclick="placeWord(this, '團隊精神', 'fb-game2')" data-answer="團隊精神">點擊放入道理</div>
+                    <span id="fb-game2" class="game-feedback"></span>
+                </div>
+                <div class="match-row">
+                    <span>💡 為了貪玩對媽媽撒謊，最後被揭穿時，看到她失望的眼神... 👉</span>
+                    <div class="match-target" onclick="placeWord(this, '誠實可貴', 'fb-game3')" data-answer="誠實可貴">點擊放入道理</div>
+                    <span id="fb-game3" class="game-feedback"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 步驟二：高階成長填充題 -->
+    <div class="step-box step-cloze">
+        <h2>✏️ 暖身二：「高階成長」填一填</h2>
+        <p style="font-size: 1.15em;">「高階成長」是指你能把學到的道理，應用在**未來的其他事情**上。請選擇最適合的詞語：</p>
+        
+        <div class="cloze-box">
+            (1) 這次經歷讓我明白「失敗乃成功之母」，在未來的日子裡，遇到困難我不會再
+            <select id="cloze1" onchange="checkCloze(this, '輕言放棄')">
+                <option value="">請選擇 🔽</option>
+                <option value="全力以赴">全力以赴</option>
+                <option value="輕言放棄">輕言放棄</option>
+            </select>
+            <span id="fb-cloze1" class="cloze-feedback-icon"></span>
+            。<br><br>
+            
+            (2) 我學會了時間管理的重要，這不僅適用於讀書溫習，更適用於人生的
+            <select id="cloze2" onchange="checkCloze(this, '各個階段')">
+                <option value="">請選擇 🔽</option>
+                <option value="各個階段">各個階段與挑戰</option>
+                <option value="打機時間">打機時間</option>
+            </select>
+            <span id="fb-cloze2" class="cloze-feedback-icon"></span>
+            。<br><br>
+            
+            (3) 這次的教訓將成為我成長路上的
+            <select id="cloze3" onchange="checkCloze(this, '指南針')">
+                <option value="">請選擇 🔽</option>
+                <option value="絆腳石">絆腳石</option>
+                <option value="指南針">指南針</option>
+            </select>
+            <span id="fb-cloze3" class="cloze-feedback-icon"></span>
+            ，指引我成為一個更好、更成熟的人。
+        </div>
+    </div>
+
+    <!-- 步驟三：故事起承轉合排序 -->
+    <div class="step-box step-sort">
+        <h2>🧩 暖身三：一個故事的起承轉合</h2>
+        <p style="font-size: 1.15em;">寫故事要按順序發展。請點選上方的「故事段落」，然後點擊下方對應的「起、承、轉、合」位置把它排好！</p>
+        
+        <div class="sort-container" id="sortPool">
+            <div class="sort-item" onclick="selectSortItem(this, '合')">📌 這次經歷讓我明白，凡事要及早準備，這道理將指引我未來的學習。</div>
+            <div class="sort-item" onclick="selectSortItem(this, '承')">📌 結果在考場上，我腦海一片空白，最後拿到了滿江紅的成績。</div>
+            <div class="sort-item" onclick="selectSortItem(this, '起')">📌 上個月的期終考試，我因為貪玩，直到前一晚才通宵溫習。</div>
+            <div class="sort-item" onclick="selectSortItem(this, '轉')">📌 面對失敗，我感到十分沮喪，但也因此醒悟到不能再臨渴掘井。</div>
+        </div>
+
+        <div class="sort-slots">
+            <div class="sort-slot" onclick="placeSortItem(this, '起', 'fb-sort1')">
+                <span class="sort-label">1. 起</span>
+                <span class="slot-text">點擊上方段落後，再點這裡放入</span>
+                <span id="fb-sort1" class="game-feedback"></span>
+            </div>
+            <div class="sort-slot" onclick="placeSortItem(this, '承', 'fb-sort2')">
+                <span class="sort-label">2. 承</span>
+                <span class="slot-text">點擊上方段落後，再點這裡放入</span>
+                <span id="fb-sort2" class="game-feedback"></span>
+            </div>
+            <div class="sort-slot" onclick="placeSortItem(this, '轉', 'fb-sort3')">
+                <span class="sort-label">3. 轉</span>
+                <span class="slot-text">點擊上方段落後，再點這裡放入</span>
+                <span id="fb-sort3" class="game-feedback"></span>
+            </div>
+            <div class="sort-slot" onclick="placeSortItem(this, '合', 'fb-sort4')">
+                <span class="sort-label">4. 合</span>
+                <span class="slot-text">點擊上方段落後，再點這裡放入</span>
+                <span id="fb-sort4" class="game-feedback"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 步驟四：寫作鷹架 -->
+    <div class="step-box step-outline">
+        <h2>🌱 寫作框架：建構你的成長故事</h2>
+        <p style="font-size: 1.15em;">請順著「事件 ➔ 契機 ➔ 感悟 ➔ 高階成長」的層次，利用下拉選單及填空，完成你的大綱！</p>
+        
+        <!-- 填寫題目主題 -->
+        <div style="background: #FFFBEB; padding: 20px; border-radius: 12px; margin-bottom: 25px; border-left: 6px solid #F59E0B; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <strong style="font-size: 1.2em; color: #B45309;">✨ 第一步：請先為你的文章定下題目</strong><br>
+            <span style="font-size: 1.3em;">那一次 <input type="text" id="q-topic" placeholder="例如：考試失敗 / 嚴重爭吵 / 迷路" style="width: 250px; border-bottom-color: #F59E0B; color: #D97706; font-size: 1em;"> 使我成長</span>
+        </div>
+
+        <div class="hamburger-part part-intro">
+            <h3>📖 1. 起：那一次事件（交代背景與起因）</h3>
+            <div class="scaffold-sentence">
+                在 
+                <select id="q-time-place" class="full-select">
+                    <option value="">請選擇事件發生的背景...</option>
+                    <option value="上個月的期終考試期間">上個月的期終考試期間</option>
+                    <option value="校運會的四乘一百米接力賽中">校運會的四乘一百米接力賽中</option>
+                    <option value="一次重要的常識科分組專題報告裡">一次重要的常識科分組專題報告裡</option>
+                    <option value="某個週末與家人去行山的旅途中">某個週末與家人去行山的旅途中</option>
+                </select>
+                ，我經歷了一件難忘的事。<br>
+                一開始，我 <input type="text" id="q-event-start" class="wide-input" placeholder="具體發生了什麼事？ (例如：因為貪玩，直到考試前一晚才通宵溫習)">。
+            </div>
+        </div>
+
+        <div class="hamburger-part part-dev">
+            <h3>⚡ 2. 承：事情的發展與結果（困難發生）</h3>
+            <div class="scaffold-sentence">
+                結果，發生了意想不到的狀況：
+                <select id="q-event-climax" class="full-select">
+                    <option value="">請選擇事情的發展...</option>
+                    <option value="坐在考場上，我腦海一片空白，看著試卷無從下筆">坐在考場上，我腦海一片空白，看著試卷無從下筆</option>
+                    <option value="在交接棒時，我因為分心而不小心把接力棒掉在地上">在交接棒時，我因為分心而不小心把接力棒掉在地上</option>
+                    <option value="我因為固執己見，與組員發生了激烈的爭吵，大家陷入冷戰">我因為固執己見，與組員發生了激烈的爭吵，大家陷入冷戰</option>
+                    <option value="我不聽父母的勸告擅自走捷徑，結果在樹林中迷失了方向">我不聽父母的勸告擅自走捷徑，結果在樹林中迷失了方向</option>
+                </select>
+                <br>
+                這件事導致的結果是 <input type="text" id="q-event-result" class="wide-input" placeholder="結果怎樣？ (例如：我的成績一落千丈，考卷上滿是紅色的交叉)">。
+            </div>
+        </div>
+
+        <div class="hamburger-part part-climax">
+            <h3>💡 3. 轉：成長契機與感悟（心情與醒悟）</h3>
+            <div class="scaffold-sentence">
+                面對這樣的結果，我感到十分 
+                <select id="q-feelings">
+                    <option value="懊悔和沮喪">懊悔和沮喪</option>
+                    <option value="內疚和自責">內疚和自責</option>
+                    <option value="感動和慚愧">感動和慚愧</option>
+                    <option value="害怕和後悔">害怕和後悔</option>
+                </select>
+                。<br>
+                不過，這正是我成長的契機。靜下心來反思，這次經歷讓我猛然醒悟：<br>
+                <select id="q-realization-choice" class="full-select">
+                    <option value="">請選擇你學到的道理（成長感悟）...</option>
+                    <option value="凡事必須及早準備，不能臨渴掘井，否則只會自食其果">凡事必須及早準備，不能臨渴掘井，否則只會自食其果</option>
+                    <option value="團隊精神和互相包容比個人的輸贏更加重要">團隊精神和互相包容比個人的輸贏更加重要</option>
+                    <option value="我們必須學會聆聽別人的意見，不能總是固執己見">我們必須學會聆聽別人的意見，不能總是固執己見</option>
+                    <option value="不聽老人言，吃虧在眼前。我們應該虛心接受長輩的指導">不聽老人言，吃虧在眼前。我們應該虛心接受長輩的指導</option>
+                </select>
+                <input type="text" id="q-realization-detail" class="wide-input" placeholder="可在此補充更多你的感想 (例如：我為自己的自大感到羞愧...)">
+            </div>
+        </div>
+
+        <div class="hamburger-part part-outro">
+            <h3>🚀 4. 合：高階成長（對未來的啟示）</h3>
+            <div class="scaffold-sentence">
+                這件事不僅改變了我當下的態度，更對我的未來有著深遠的影響。<br>
+                它讓我知道，這個道理同樣適用於人生的其他挑戰，因為 <input type="text" id="q-higher-growth" class="wide-input" placeholder="未來你會怎麼做？ (例如：機會總是留給有準備的人。未來我會提早規劃，腳踏實地)">。<br>
+                那一次的經歷，確實使我成長了不少。
+            </div>
+        </div>
+    </div>
+
+    <!-- 步驟五：口述草稿與提交 -->
+    <div class="step-box step-voice">
+        <h2>🗣️ 最終步：口述草稿與提交</h2>
+        <p style="font-size: 1.15em;">太棒了！你的文章大綱已經填好了。請點擊下方的按鈕，我會幫你把它變成一篇完整的草稿！</p>
+        
+        <button class="btn btn-generate" onclick="generateScript()">✨ 一鍵生成我的專屬講稿 ✨</button>
+        
+        <!-- 自動生成的講稿區 -->
+        <div id="scriptBox" class="script-box">
+            <strong>👀 請看著這裡，然後按下平板的麥克風讀出來：</strong>
+            <span id="finalScriptText"></span>
+        </div>
+
+        <!-- 隱藏的 iframe：用來在背景接收提交結果，防止網頁跳轉 -->
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+        <!-- 表單：直接連結到你提供的同一支 Google Apps Script -->
+        <form id="essayForm" target="hidden_iframe" method="POST" action="https://script.google.com/macros/s/AKfycbxP8Jp1o85Hy4eqZplKvwEi6hDtS01HuBrXdAgkug60QrjIx4hucNUiL1Kj6lMwcUYK/exec">
+            
+            <div class="student-info-grid">
+                <div>
+                    <label for="studentClass">🏫 班別</label>
+                    <input type="text" id="studentClass" name="studentClass" required placeholder="例如：1A">
+                </div>
+                <div>
+                    <label for="studentNumber">🔢 學號</label>
+                    <input type="text" inputmode="numeric" id="studentNumber" name="studentNumber" required placeholder="例如：15">
+                </div>
+                <div>
+                    <label for="studentName">👤 姓名</label>
+                    <input type="text" id="studentName" name="studentName" required placeholder="例如：陳大文">
+                </div>
+            </div>
+            
+            <label for="finalEssay" class="final-essay-label">🎙️ 錄音語轉區 (請在此用語音輸入)：</label>
+            <textarea id="finalEssay" name="finalEssay" rows="8" required placeholder="請點擊這裏，打開麥克風，照著上面的紅色框框把文章讀出來吧！"></textarea>
+            
+            <!-- 隱藏欄位：欄位名稱(name)與之前完全一致，無縫銜接你的後台 -->
+            <input type="hidden" id="hiddenCloze" name="clozeAnswers">
+            <input type="hidden" id="hiddenOutline" name="outlineAnswers">
+            <!-- 專屬隱藏標題，會自動根據學生填寫的題目動態更新 -->
+            <input type="hidden" name="assignmentTitle" value="借事說理《那一次_______使我成長》">
+            
+            <button type="button" id="submitBtn" class="btn btn-submit" onclick="submitForm()">🚀 完成任務！提交文章</button>
+        </form>
+    </div>
+</div>
+
+<!-- 提交成功的彈出視窗 -->
+<div id="successModal" class="modal-overlay">
+    <div class="modal-content">
+        <h2>🎉 提交成功！</h2>
+        <p>老師已經收到你的成長故事了，你寫得非常深刻棒！👍</p>
+        <button class="btn btn-submit" style="margin-top: 0; background-color: #F43F5E; box-shadow: 0 4px 0 #E11D48;" onclick="closeModal()">太好了</button>
+    </div>
+</div>
+
+<script>
+    // ================= 步驟一：配對遊戲邏輯 =================
+    let selectedWordBtn = null;
+    let selectedWordValue = "";
+
+    function selectWord(btn, word) {
+        if(btn.classList.contains('used')) return;
+        document.querySelectorAll('.word-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedWordBtn = btn;
+        selectedWordValue = word;
+    }
+
+    function placeWord(targetBox, correctAnswer, fbId) {
+        const feedbackEl = document.getElementById(fbId);
+
+        if (!selectedWordValue) {
+            alert("💡 請先點擊上方的藍灰色「道理積木」喔！");
+            return;
+        }
+
+        if (selectedWordValue === correctAnswer) {
+            targetBox.innerText = selectedWordValue;
+            targetBox.classList.add('filled');
+            feedbackEl.className = "game-feedback game-fb-correct";
+            feedbackEl.innerHTML = "🎉 答對了！";
+            selectedWordBtn.classList.remove('selected');
+            selectedWordBtn.classList.add('used');
+            selectedWordBtn = null;
+            selectedWordValue = "";
+        } else {
+            feedbackEl.className = "game-feedback game-fb-wrong";
+            feedbackEl.innerHTML = "❌ 不太對喔，再想想！";
+            setTimeout(() => { if (feedbackEl.className.includes("game-fb-wrong")) feedbackEl.style.opacity = "0"; }, 2000);
+        }
+    }
+
+    // ================= 步驟二：填充題即時回饋 =================
+    function checkCloze(selectElement, correctAnswer) {
+        const feedbackIcon = document.getElementById('fb-' + selectElement.id);
+        selectElement.classList.remove('cloze-correct', 'cloze-wrong');
+        
+        if (selectElement.value === "") {
+            feedbackIcon.innerHTML = "";
+        } else if (selectElement.value === correctAnswer) {
+            selectElement.classList.add('cloze-correct');
+            feedbackIcon.innerHTML = "✅ 答對了！";
+            feedbackIcon.style.color = "#D97706";
+        } else {
+            selectElement.classList.add('cloze-wrong');
+            feedbackIcon.innerHTML = "❌ 再試試看";
+            feedbackIcon.style.color = "#EF4444";
+        }
+    }
+
+    // ================= 步驟三：故事排序邏輯 =================
+    let selectedSortBtn = null;
+    let selectedSortValue = "";
+
+    function selectSortItem(btn, answer) {
+        if(btn.style.display === 'none') return; // 已經放置過了
+        document.querySelectorAll('.sort-item').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedSortBtn = btn;
+        selectedSortValue = answer;
+    }
+
+    function placeSortItem(slot, correctAnswer, fbId) {
+        const feedbackEl = document.getElementById(fbId);
+        const textSpan = slot.querySelector('.slot-text');
+
+        if (!selectedSortValue) {
+            alert("💡 請先點擊上方紫色的「故事段落」喔！");
+            return;
+        }
+
+        if (selectedSortValue === correctAnswer) {
+            // 答對：隱藏原本按鈕，將文字放入格子，加上正確樣式
+            textSpan.innerText = selectedSortBtn.innerText.replace('📌 ', '');
+            slot.classList.add('filled');
+            feedbackEl.className = "game-feedback game-fb-correct";
+            feedbackEl.innerHTML = "🎉 正確！";
+            
+            selectedSortBtn.style.display = 'none'; // 隱藏已使用的段落
+            selectedSortBtn.classList.remove('selected');
+            selectedSortBtn = null;
+            selectedSortValue = "";
+        } else {
+            feedbackEl.className = "game-feedback game-fb-wrong";
+            feedbackEl.innerHTML = "❌ 順序不對喔！";
+            setTimeout(() => { if (feedbackEl.className.includes("game-fb-wrong")) feedbackEl.style.opacity = "0"; }, 2000);
+        }
+    }
+
+    // ================= 輔助函數：獲取大綱填寫內容 =================
+    function getOutlineData() {
+        return {
+            topic: document.getElementById('q-topic').value,
+            timePlace: document.getElementById('q-time-place').value,
+            eventStart: document.getElementById('q-event-start').value,
+            eventClimax: document.getElementById('q-event-climax').value,
+            eventResult: document.getElementById('q-event-result').value,
+            feelings: document.getElementById('q-feelings').value,
+            realizationChoice: document.getElementById('q-realization-choice').value,
+            realizationDetail: document.getElementById('q-realization-detail').value,
+            higherGrowth: document.getElementById('q-higher-growth').value
+        };
+    }
+
+    // ================= 步驟五：一鍵生成講稿邏輯 =================
+    function generateScript() {
+        const d = getOutlineData();
+        
+        // 檢查有沒有填寫題目
+        if(!d.topic) {
+            alert("💡 溫馨提示：請先在步驟四的最上方填寫你的「事件題目」（例如：考試失敗）喔！");
+            document.getElementById('q-topic').focus();
+            return;
+        }
+
+        // 預設提示字（灰字）
+        const timePlace = d.timePlace || "<span style='color:#9CA3AF;'>＿＿(時間/地點)＿＿</span>";
+        const eventStart = d.eventStart || "<span style='color:#9CA3AF;'>＿＿(事情起因)＿＿</span>";
+        const eventClimax = d.eventClimax || "<span style='color:#9CA3AF;'>＿＿(發生的狀況/困難)＿＿</span>";
+        const eventResult = d.eventResult || "<span style='color:#9CA3AF;'>＿＿(事情的結果)＿＿</span>";
+        
+        // 組合感悟
+        let realization = "";
+        if (d.realizationChoice && d.realizationDetail) realization = d.realizationChoice + "，" + d.realizationDetail;
+        else if (d.realizationChoice) realization = d.realizationChoice;
+        else if (d.realizationDetail) realization = d.realizationDetail;
+        else realization = "<span style='color:#9CA3AF;'>＿＿(你的感悟與道理)＿＿</span>";
+
+        const higherGrowth = d.higherGrowth || "<span style='color:#9CA3AF;'>＿＿(高階成長與未來應用)＿＿</span>";
+
+        const fullScript = `
+            在${timePlace}，我經歷了一件難忘的事。一開始，我${eventStart}。<br><br>
+            結果，發生了意想不到的狀況：${eventClimax}。這件事導致的結果是${eventResult}。<br><br>
+            面對這樣的結果，我感到十分${d.feelings}。不過，這正是我成長的契機。靜下心來反思，這次經歷讓我猛然醒悟：${realization}。<br><br>
+            這件事不僅改變了我當下的態度，更對我的未來有著深遠的影響。它讓我知道，這個道理同樣適用於人生的其他挑戰，因為${higherGrowth}。那一次的經歷，確實使我成長了不少。
+        `;
+
+        document.getElementById('finalScriptText').innerHTML = fullScript;
+        document.getElementById('scriptBox').style.display = "block";
+
+        setTimeout(() => { document.getElementById('scriptBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+    }
+
+    // ================= 提交表單邏輯 =================
+    window.isFormSubmitted = false; 
+    
+    document.getElementById('hidden_iframe').onload = function() {
+        if (window.isFormSubmitted) {
+            showSuccessModal();
+            window.isFormSubmitted = false; 
+        }
+    };
+
+    function submitForm() {
+        const d = getOutlineData();
+        const stuClass = document.getElementById('studentClass').value;
+        const stuNum = document.getElementById('studentNumber').value;
+        const name = document.getElementById('studentName').value;
+        const essayContent = document.getElementById('finalEssay').value;
+        const submitBtn = document.getElementById('submitBtn');
+
+        if(!d.topic) {
+            alert("💡 溫馨提示：請先在步驟四的最上方填寫你的「事件題目」（例如：考試失敗）喔！");
+            document.getElementById('q-topic').focus();
+            return;
+        }
+        if(!stuClass || !stuNum || !name) {
+            alert("💡 溫馨提示：請記得填寫你的班別、學號和姓名喔！");
+            if(!stuClass) document.getElementById('studentClass').focus();
+            else if(!stuNum) document.getElementById('studentNumber').focus();
+            else document.getElementById('studentName').focus();
+            return;
+        }
+        if(!essayContent) {
+            alert("💡 溫馨提示：錄音區還是空的，請看著上方的紅色框框，用語音把它讀出來吧！");
+            document.getElementById('finalEssay').focus();
+            return;
+        }
+
+        const cloze1 = document.getElementById('cloze1').value;
+        const cloze2 = document.getElementById('cloze2').value;
+        const cloze3 = document.getElementById('cloze3').value;
+        const compiledCloze = `(1) 態度: ${cloze1||'未填'} | (2) 應用: ${cloze2||'未填'} | (3) 影響: ${cloze3||'未填'}`;
+        document.getElementById('hiddenCloze').value = compiledCloze;
+
+        const compiledOutline = `
+[事件] 主題: ${d.topic}, 背景: ${d.timePlace}, 起因: ${d.eventStart}
+[契機] 經過: ${d.eventClimax}, 結果: ${d.eventResult}
+[感悟] 感受: ${d.feelings}, 道理: ${d.realizationChoice} ${d.realizationDetail}
+[高階] 未來應用: ${d.higherGrowth}
+        `.trim();
+        document.getElementById('hiddenOutline').value = compiledOutline;
+
+        // 動態更新功課標題 (例如：借事說理《那一次考試失敗使我成長》)
+        document.querySelector('input[name="assignmentTitle"]').value = `借事說理《那一次${d.topic}使我成長》`;
+
+        window.isFormSubmitted = true;
+        submitBtn.innerHTML = "⏳ 正在傳送給老師...";
+        submitBtn.disabled = true;
+        
+        document.getElementById('essayForm').submit();
+    }
+
+    function showSuccessModal() {
+        document.getElementById('successModal').style.display = "flex";
+        document.getElementById('submitBtn').innerHTML = "✅ 任務已完成";
+    }
+
+    function closeModal() {
+        document.getElementById('successModal').style.display = "none";
+    }
+</script>
+
+</body>
+</html>
